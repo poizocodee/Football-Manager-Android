@@ -16,6 +16,9 @@
 ## 📖 Tentang
 
 PitchBoss FM adalah game *football manager* yang dimainkan di HP. Seluruh logika game, UI, dan simulasi ada di satu file, [`football_manager.html`](football_manager.html) (HTML + CSS + JavaScript murni, tanpa framework). Di Android, file itu dimuat lewat `WebView` di dalam aplikasi Kotlin/Jetpack Compose, jadi bisa diinstal seperti aplikasi biasa.
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/4f992d37-f8d0-4009-910c-924542634ffd" />
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/4321d084-f51f-4848-acf1-642f6dcb92f7" />
+<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/eec62616-a0a9-45a2-a312-8539d56777f5" />
 
 Kamu bisa memilih klub dari **100 liga dunia**, lalu menjalankan karier sebagai manajer tim utama atau pelatih akademi U-19.
 
