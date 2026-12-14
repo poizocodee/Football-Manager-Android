@@ -1,0 +1,6 @@
+{
+  "name": "PitchBoss FM",
+  "description": "Game manajer sepak bola mobile-first realistis dengan simulasi pertandingan live, taktik, transfer, keuangan, dan pengembangan akademi dalam satu file HTML.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
