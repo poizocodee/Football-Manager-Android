@@ -1,13 +1,13 @@
 <div align="center">
 
-# ⚽ PitchBoss FM
+# PitchBoss FM
 
-**Game manajer sepak bola mobile-first dengan simulasi pertandingan live, taktik, transfer, keuangan, dan akademi — semuanya dalam satu file HTML, dibungkus jadi aplikasi Android.**
+Game manajer sepak bola untuk HP. Seluruh game ada di satu file HTML, dan dibungkus jadi aplikasi Android lewat WebView.
 
 ![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
 ![Min SDK](https://img.shields.io/badge/minSdk-24-blue)
-![Bahasa](https://img.shields.io/badge/bahasa-Indonesia-red)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 <br>
 
@@ -19,92 +19,72 @@
 
 </div>
 
----
+## Tentang
 
-## 📑 Daftar Isi
+PitchBoss FM adalah game football manager berbahasa Indonesia. Logika game, tampilan, dan simulasi pertandingan ada di satu file, `football_manager.html`, ditulis dengan HTML, CSS, dan JavaScript tanpa framework. Di Android, file itu dimuat lewat `WebView` di dalam aplikasi Kotlin dengan Jetpack Compose.
 
-- [Tentang](#-tentang)
-- [Fitur](#-fitur)
-- [Tech Stack](#-tech-stack)
-- [Struktur Proyek](#-struktur-proyek)
-- [Cara Menjalankan](#-cara-menjalankan)
-- [Environment](#-environment-opsional)
-- [Kontribusi](#-kontribusi)
-- [Lisensi](#-lisensi)
+Kamu memilih klub dari 100 liga dunia, lalu main sebagai manajer tim utama atau pelatih akademi U-19.
 
-## 📖 Tentang
+## Fitur
 
-PitchBoss FM adalah game *football manager* yang dimainkan di HP. Seluruh logika game, UI, dan simulasi ada di satu file, [`football_manager.html`](football_manager.html) (HTML + CSS + JavaScript murni, tanpa framework). Di Android, file itu dimuat lewat `WebView` di dalam aplikasi Kotlin/Jetpack Compose, jadi bisa diinstal seperti aplikasi biasa.
+- Dua peran: manajer tim utama atau pelatih akademi U-19
+- 100 liga dunia, termasuk Liga 1 Indonesia
+- Simulasi pertandingan live, dengan kompetisi liga dan piala
+- Taktik: formasi 4-3-3, 4-4-2, 3-5-2, 4-2-3-1, 3-4-3, pressing, mentalitas, dan susunan pemain inti
+- Skuad: kondisi fisik, cedera, dan kontrak pemain
+- Transfer: beli permanen atau pinjam, bursa transfer, scouting, dan negosiasi gaji
+- Keuangan: gaji, sponsor, stadion, dan kepercayaan manajemen
+- Latihan mingguan dengan pilihan fokus (Balanced, Attacking, Defending, Tactical, Fitness, Set Pieces) dan intensitas
+- Akademi untuk mengembangkan pemain muda
+- Progres tersimpan otomatis di penyimpanan lokal, dan save bisa disalin ke clipboard sebagai JSON
+- Logo klub dan foto pemain diambil dari Wikipedia, Wikidata, Wikimedia Commons, dan TheSportsDB bila tersedia
 
-Kamu bisa memilih klub dari **100 liga dunia**, lalu menjalankan karier sebagai manajer tim utama atau pelatih akademi U-19.
+Menu utama: Home, Squad, Tactics, Transfer, Club, Liga.
 
-## ✨ Fitur
-
-| | Fitur | Keterangan |
-| :-: | --- | --- |
-| 🧑‍💼 | **Dua peran karier** | Manajer Tim Utama atau Pelatih Akademi U-19 |
-| 🌍 | **100 liga dunia** | Pilih liga dan klub dari berbagai wilayah, termasuk Liga 1 Indonesia |
-| ⏱️ | **Simulasi live** | Pertandingan real-time dengan kompetisi liga dan piala |
-| 📋 | **Taktik** | Formasi 4-3-3, 4-4-2, 3-5-2, 4-2-3-1, 3-4-3, plus pressing, mentalitas, dan susunan pemain inti |
-| 👥 | **Skuad** | Kelola pemain, kondisi fisik, cedera, dan kontrak |
-| 🔄 | **Transfer** | Beli permanen atau pinjam (loan), bursa transfer, scouting, negosiasi gaji |
-| 💰 | **Keuangan** | Gaji, sponsor, stadion, dan kepercayaan manajemen (*board confidence*) |
-| 🏋️ | **Latihan mingguan** | Fokus tim: Balanced, Attacking, Defending, Tactical, Fitness, Set Pieces, dengan pilihan intensitas |
-| 🎓 | **Akademi** | Kembangkan pemain muda dan promosikan ke tim utama |
-| 💾 | **Simpan progres** | Otomatis di penyimpanan lokal, bisa salin save ke clipboard (JSON) |
-| 🖼️ | **Logo & foto** | Diambil dari Wikipedia, Wikidata, Wikimedia Commons, dan TheSportsDB bila tersedia |
-| ◀️ | **Tombol Back Android** | Terintegrasi dengan navigasi di dalam game |
-
-Navigasi utama: **Home · Squad · Tactics · Transfer · Club · Liga**
-
-## 🧱 Tech Stack
+## Tech stack
 
 | Bagian | Teknologi |
 | --- | --- |
-| Game | HTML, CSS, JavaScript (satu file, tanpa dependensi) |
-| Wrapper Android | Kotlin, Jetpack Compose, `WebView` |
-| Build | Gradle (Kotlin DSL), Android Gradle Plugin 9.1.1 |
-| Target | `minSdk 24` · `targetSdk 36` |
+| Game | HTML, CSS, JavaScript (satu file) |
+| Wrapper Android | Kotlin, Jetpack Compose, WebView |
+| Build | Gradle Kotlin DSL, Android Gradle Plugin 9.1.1 |
+| Target | minSdk 24, targetSdk 36 |
 
-## 📁 Struktur Proyek
+## Struktur proyek
 
 ```
 .
 ├── app/
 │   └── src/main/
-│       ├── java/com/example/MainActivity.kt   # Host WebView + bridge ke Android
-│       ├── assets/football_manager.html       # Game yang dimuat aplikasi
-│       ├── res/                               # Ikon, tema, string
+│       ├── java/com/example/MainActivity.kt   # host WebView dan bridge ke Android
+│       ├── assets/football_manager.html       # game yang dimuat aplikasi
+│       ├── res/                               # ikon, tema, string
 │       └── AndroidManifest.xml
-├── football_manager.html                      # Salinan game untuk dijalankan di browser
-├── gradle/                                    # Gradle wrapper & version catalog
+├── football_manager.html                      # salinan untuk dibuka di browser
+├── gradle/
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── metadata.json
 ```
 
-## 🚀 Cara Menjalankan
+## Menjalankan
 
-### Opsi 1 — Langsung di browser
+### Di browser
 
-Cukup buka `football_manager.html` di browser. Tidak perlu build atau server. Untuk tampilan terbaik, gunakan mode layar HP (DevTools → *Toggle device toolbar*).
+Buka `football_manager.html` di browser. Tidak perlu build atau server. Pakai mode layar HP (DevTools, Toggle device toolbar) supaya tampilannya pas.
 
-> 💡 Koneksi internet dibutuhkan agar logo klub dan foto pemain bisa dimuat. Game tetap bisa dimainkan tanpa itu.
+Logo klub dan foto pemain butuh internet. Game tetap bisa dimainkan tanpa itu.
 
-### Opsi 2 — Sebagai aplikasi Android
+### Di Android
 
-**Prasyarat:** [Android Studio](https://developer.android.com/studio) versi terbaru dengan JDK 11+.
+Butuh Android Studio dan JDK 11 atau lebih baru.
 
-1. Clone repo ini:
-   ```bash
-   git clone https://github.com/<username>/pitchboss-fm.git
-   cd pitchboss-fm
-   ```
-2. Buka folder proyek di Android Studio (**Open**), lalu tunggu Gradle sync selesai.
-3. Pilih emulator atau HP fisik (Android 7.0 / API 24 ke atas).
-4. Klik **Run ▶**.
+```bash
+git clone https://github.com/<username>/pitchboss-fm.git
+cd pitchboss-fm
+```
 
-Atau lewat terminal:
+Buka folder proyek di Android Studio, tunggu Gradle sync selesai, pilih emulator atau HP (Android 7.0 ke atas), lalu klik Run. Dari terminal:
 
 ```bash
 ./gradlew assembleDebug
@@ -112,33 +92,26 @@ Atau lewat terminal:
 
 APK debug ada di `app/build/outputs/apk/debug/`.
 
-> ⚠️ **Catatan build:** konfigurasi debug memakai `debug.keystore` di root proyek (sudah masuk `.gitignore`). Jika build gagal karena keystore tidak ditemukan, buat satu dengan `keytool` atau hapus baris `signingConfig = signingConfigs.getByName("debugConfig")` di `app/build.gradle.kts`. Build release membutuhkan variabel lingkungan `KEYSTORE_PATH`, `STORE_PASSWORD`, dan `KEY_PASSWORD`.
+Build debug memakai `debug.keystore` di root proyek, yang sudah masuk `.gitignore`. Kalau build gagal karena keystore tidak ada, buat dengan `keytool` atau hapus baris `signingConfig = signingConfigs.getByName("debugConfig")` di `app/build.gradle.kts`. Build release butuh variabel lingkungan `KEYSTORE_PATH`, `STORE_PASSWORD`, dan `KEY_PASSWORD`.
 
-### Sinkronisasi file game
+### Menyalin perubahan game ke aplikasi
 
-Aplikasi Android memuat `app/src/main/assets/football_manager.html`. Jika kamu mengubah game, salin juga perubahannya ke file itu:
+Aplikasi memuat `app/src/main/assets/football_manager.html`. Setelah mengedit `football_manager.html` di root, salin ke sana:
 
 ```bash
 cp football_manager.html app/src/main/assets/football_manager.html
 ```
 
-## 🔑 Environment (opsional)
+## Environment
 
-File `.env.example` berisi placeholder `GEMINI_API_KEY`. Versi game saat ini **tidak memerlukan** API key untuk dimainkan. Jika kamu menambahkan fitur yang memakai Gemini API, salin `.env.example` menjadi `.env` dan isi key-nya. File `.env` sudah di-ignore oleh Git, jadi aman dari ter-commit.
+`.env.example` berisi placeholder `GEMINI_API_KEY`. Game ini tidak memakai API key untuk dimainkan. Kalau kamu menambah fitur yang memakai Gemini API, salin `.env.example` ke `.env` dan isi key-nya. File `.env` sudah ada di `.gitignore`.
 
-## 🤝 Kontribusi
+## Kontribusi
 
-Pull request dan saran sangat diterima.
+Fork repo, buat branch, commit, lalu buka pull request.
 
-1. Fork repo ini
-2. Buat branch fitur: `git checkout -b fitur/nama-fitur`
-3. Commit perubahan: `git commit -m "Tambah fitur ..."`
-4. Push dan buka Pull Request
+## Lisensi
 
-## 📄 Lisensi
+Dirilis dengan lisensi MIT. Lihat file [LICENSE](LICENSE).
 
-Belum ditentukan. Tambahkan file `LICENSE` (misalnya MIT) sebelum repo dipublikasikan.
-
-## ⚠️ Disclaimer
-
-Proyek ini adalah game fan-made untuk hiburan dan tidak berafiliasi dengan klub, liga, pemain, atau waralaba game manajer sepak bola mana pun. Nama dan logo yang tampil adalah milik pemiliknya masing-masing.
+Proyek ini tidak berafiliasi dengan klub, liga, pemain, atau game manajer sepak bola mana pun. Nama dan logo yang tampil milik pemiliknya masing-masing.
